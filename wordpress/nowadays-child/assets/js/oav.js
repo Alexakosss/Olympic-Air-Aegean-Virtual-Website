@@ -119,6 +119,53 @@
     });
   }
 
+  /* Theme (day / night) */
+  var themeToggle = document.getElementById("themeToggle");
+  var rootEl = document.documentElement;
+  var themeQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+  function storedTheme() {
+    try {
+      return localStorage.getItem("oav-theme");
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function applyTheme(mode, persist) {
+    if (mode === "dark") rootEl.setAttribute("data-theme", "dark");
+    else rootEl.removeAttribute("data-theme");
+    if (themeToggle) {
+      var dark = mode === "dark";
+      themeToggle.setAttribute("aria-pressed", dark ? "true" : "false");
+      themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    }
+    if (persist) {
+      try {
+        localStorage.setItem("oav-theme", mode);
+      } catch (e) {}
+    }
+  }
+
+  var saved = storedTheme();
+  if (saved === "dark" || saved === "light") applyTheme(saved, false);
+  else applyTheme(themeQuery && themeQuery.matches ? "dark" : "light", false);
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+      applyTheme(rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
+    });
+  }
+
+  if (themeQuery && themeQuery.addEventListener) {
+    themeQuery.addEventListener("change", function (e) {
+      var current = storedTheme();
+      if (current !== "dark" && current !== "light") {
+        applyTheme(e.matches ? "dark" : "light", false);
+      }
+    });
+  }
+
   /* Current year */
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();

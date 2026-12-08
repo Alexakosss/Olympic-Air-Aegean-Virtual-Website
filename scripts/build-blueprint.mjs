@@ -41,7 +41,7 @@ $mk( "oav-history", "History", "<p>Olympic Aegean Virtual was founded back in 19
 
 $mk( "our-mission", "Our Mission", "<p>We are a flight simulation community first and a virtual airline second. Our mission is to give every member the tools, the training and the company to enjoy virtual flying at the level they choose.</p><p>That is why we build our own tools — the dispatch office and ACARS are developed in-house — and why our instructors give their time every week.</p>" );
 
-$mk( "staff", "The Management", "<p>A volunteer team that keeps seven airlines, one dispatch office and a very busy forum running. The live site lists the real management team; this demo shows the new page layout.</p>" );
+$mk( "staff", "The Management", "", "page-templates/management.php" );
 
 $mk( "companies", "Companies", "<p>Every member chooses the virtual career that fits them — light and relaxed, or demanding and procedural. You can fly for all of them.</p>", "page-templates/companies.php" );
 

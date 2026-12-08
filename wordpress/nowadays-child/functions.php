@@ -274,6 +274,99 @@ function oav_stats() {
 }
 
 /**
+ * The management team shown by the management page template. Filterable so
+ * names, roles, photos and bios can be updated from code or a small plugin.
+ *
+ * @return array
+ */
+function oav_staff_members() {
+	$members = array(
+		array(
+			'name'     => 'Spiros Zois',
+			'roles'    => array( 'Chief Executive Officer', 'Checkride Examiner' ),
+			'callsign' => 'OAL114',
+			'photo'    => 'img/staff/zois.jpg',
+			'bio'      => 'Spiros was born in Athens in 1973. He is a Computer Engineer and works for a company as an IT Manager. He is an aviation and RC Models enthusiast since his childhood and a flight simmer since 1991. He is a member of OAV since 2008.',
+			'duties'   => array( 'Organizing the training of OAV pilots.', 'Instructing during training nights.' ),
+		),
+		array(
+			'name'     => 'Nick Papandreou',
+			'roles'    => array( 'Pilots\' Manager' ),
+			'callsign' => 'OAL853',
+			'photo'    => 'img/staff/papandreou.jpg',
+			'bio'      => 'Nick was born in Athens in 1979, but he lives in Volos for the past 5 years. He holds a degree in accounting and he is an active flight simmer since 1995. He is a member of OAV since 2012.',
+			'duties'   => array( 'Registration of new members', 'Monitoring the activity of current members', 'Promotions', 'Transfer among the subsidiaries of the group', 'Link between the VA and the pilots' ),
+		),
+		array(
+			'name'     => 'Chris Mavromatis',
+			'roles'    => array( 'Events Coordinator' ),
+			'callsign' => 'OAL275',
+			'photo'    => 'img/staff/mavromatis.jpg',
+			'bio'      => 'Chris was born in Thessaloniki in 1968. He is a Mechanical Engineer. He has an ultralight 3-axis license, flying an ICP Savannah XL. He also enjoys flying RC airplanes. A flight simmer since 2000 and a member of OAV since 2020.',
+			'duties'   => array( 'Organizing group flights', 'Organizing events', 'Public relations with organizations and other VAs' ),
+		),
+		array(
+			'name'     => 'Christos Christoforou',
+			'roles'    => array( 'Events Coordinator Assistant', 'Olympic Executive Operations Manager' ),
+			'callsign' => 'OAL621',
+			'photo'    => '',
+			'bio'      => 'Christos was born in Cyprus in 1989 and lives in Lemesos. He is an active flight simmer since 2009. He is a member of OAV since 2010.',
+			'duties'   => array( 'Organizing group flights and events', 'Public relations with organizations and other VAs', 'Planning and implementation of the Olympic Executive flight network', 'Continuous development of Olympic Executive' ),
+		),
+		array(
+			'name'     => 'Yiannis Evangelinos',
+			'roles'    => array( 'Training Dept. Instructor', 'Olympic Aero Club Operations Manager' ),
+			'callsign' => 'OAL903',
+			'photo'    => 'img/staff/evangelinos.jpg',
+			'bio'      => 'Yiannis was born in Athens in 1967 and is a jeweler. As a small child he loved aviation. He is a flight simmer since 1997 and a member of the online community since 2001. He joined OAV in 2008.',
+			'duties'   => array( 'Organizing the training of OAV pilots', 'Instructing during training nights', 'Planning and implementation of the Olympic Aeroclub flight network', 'Continuous development of Olympic Aeroclub' ),
+		),
+		array(
+			'name'     => 'Kostas Ntinas',
+			'roles'    => array( 'Olympic Airways Operations Manager' ),
+			'callsign' => 'OAL495',
+			'photo'    => 'img/staff/ntinas.jpg',
+			'bio'      => 'Kostas lives in Polygyros. He joined Olympic Airways Virtual on February 16th 2018 and since then has served Olympic both as a pilot and as a staff member in recent months, leading Airways. Kostas has more than 2,300 hours of flights on VATSIM. He is an agronomist and works for a pesticide company in the research and development department.',
+			'duties'   => array( 'Planning and implementation of the Olympic Airways flight network', 'Continuous development of Olympic Airways' ),
+		),
+		array(
+			'name'     => 'Nikos Gourdoumisas',
+			'roles'    => array( 'Olympic Airlines Operations Manager' ),
+			'callsign' => 'OAL900',
+			'photo'    => 'img/staff/gourdoumisas.jpg',
+			'bio'      => 'Nikos was born in Athens in 1967. He is a Computer Engineer and works for a telematic services company in the technology department. He is a flight simmer since 2003 and a member of OAV since 2017.',
+			'duties'   => array( 'Planning and implementation of the Olympic Airlines flight network', 'Continuous development of Olympic Airlines' ),
+		),
+		array(
+			'name'     => 'Dimitris Karanas',
+			'roles'    => array( 'Olympic Cargo Operations Manager' ),
+			'callsign' => 'OAL855',
+			'photo'    => 'img/staff/karanas.jpg',
+			'bio'      => '',
+			'duties'   => array( 'Planning and implementation of the Olympic Cargo flight network', 'Continuous development of Olympic Cargo' ),
+		),
+		array(
+			'name'     => 'Vasilis Gkartzonikas',
+			'roles'    => array( 'Olympic Supersonic Operations Manager' ),
+			'callsign' => 'OAL893',
+			'photo'    => '',
+			'bio'      => '',
+			'duties'   => array( 'Planning and implementation of the Olympic Supersonic flight network', 'Continuous development of Olympic Supersonic' ),
+		),
+		array(
+			'name'     => 'Kyprianos Biris',
+			'roles'    => array( 'Consultant' ),
+			'callsign' => 'OAL269',
+			'photo'    => 'img/staff/biris.jpg',
+			'bio'      => 'Kyprianos is a postgraduate of Airport Planning and Management. He is a holder of a PPL with IFR (JAA/FAA) and co-owner of a Socata TB20. He is a flight simmer since 1981 and a member of SATCO/VATSIM since 1998. He held the positions of Assistant Training Director for HvACC (2000) and VATSIM Europe Director (2001-2011). In 2015 he obtained the P5 pilot rating from VATSIM and he is also a virtual ATCo (C3).',
+			'duties'   => array( 'Former staff member for years, he is part of the OAV board' ),
+		),
+	);
+
+	return apply_filters( 'oav_staff_members', $members );
+}
+
+/**
  * First category name of a post.
  *
  * @param int|null $post_id Post ID.

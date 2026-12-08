@@ -23,15 +23,24 @@ built as a child theme of Nowadays.
 * New header, footer, home page, news index, article page and 404 page.
 * A "Companies Overview" page template: Pages > Add New, then pick
   "Companies Overview" under Template and publish (suggested slug: companies).
+* A "The Management" page template with the real staff photos, bios, callsigns
+  and duties (names live in oav_staff_members() in functions.php and can be
+  changed there or via the oav_staff_members filter). Apply it to the existing
+  /staff/ page: Pages > Staff > Template > "The Management" > Update.
+* Day / night mode with a toggle at the top right of every page. The choice is
+  saved in the browser; without a saved choice the site follows the visitor's
+  system setting.
 * All design CSS in assets/css/oav.css; interactions in assets/js/oav.js.
 * Navigation uses the existing oav.gr page URLs (history, staff, roster,
   companies, stats, events, forum), so nothing breaks if menus are not set up.
 
 == Notes for the migration ==
 
-* Inner pages (History, Mission, Staff, company pages, statistics, roster,
+* Inner pages (History, Mission, company pages, statistics, roster,
   who-is-online) use page.php: page title + the_content(). Pages written with
   the old theme's page builder may need their content cleaned up in the editor.
+* The Staff page is the exception: its layout comes from the "The Management"
+  template, so the old builder content is not shown once the template is set.
 * The stats numbers on the home page, the five forum threads and the fallback
   news cards are placeholders. Edit front-page.php or use the oav_stats filter.
 * Company descriptions in the Companies Overview template follow the public

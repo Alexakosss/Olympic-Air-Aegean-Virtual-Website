@@ -91,6 +91,10 @@ function header(active) {
         <a class="btn btn--primary btn--sm" href="${REG}">Register</a>
       </div>
     </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
   </div>
 </header>`;
 }
@@ -157,6 +161,9 @@ function doc({ file, title, desc, active, body }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${desc}">
+<script>
+(function(){try{var t=localStorage.getItem("oav-theme");var d=t==="dark"||(t!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d)document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();
+</script>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -486,32 +493,157 @@ ${ctaBand()}
 
 /* ----------------------------------------------------------------- staff -- */
 
-function teamCard(initials, name, role, text) {
+function staffCard(m) {
+  const initials = m.name
+    .split(/\s+/)
+    .map((w) => w[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+  const photo = m.photo
+    ? `<div class="team-photo"><img src="${m.photo}" alt="${m.name}" loading="lazy"></div>`
+    : `<div class="team-photo team-photo--initials" aria-hidden="true">${initials}</div>`;
   return `<article class="team-card reveal">
-    <div class="avatar">${initials}</div>
-    <h3>${name}</h3>
-    <div class="team-card__role">${role}</div>
-    <p>${text}</p>
+    ${photo}
+    <div class="team-card__body">
+      <h3>${m.name}</h3>
+      <div class="team-roles">${m.roles.map((r) => `<div class="team-card__role">${r}</div>`).join("")}</div>
+      <span class="team-call">${m.callsign}</span>
+      ${m.bio ? `<p>${m.bio}</p>` : ""}
+      <details class="team-duties">
+        <summary>Duties</summary>
+        <ul>${m.duties.map((d) => `<li>${d}</li>`).join("")}</ul>
+      </details>
+    </div>
   </article>`;
 }
+
+const staffMembers = [
+  {
+    name: "Spiros Zois",
+    roles: ["Chief Executive Officer", "Checkride Examiner"],
+    callsign: "OAL114",
+    photo: "assets/img/staff/zois.jpg",
+    bio: "Spiros was born in Athens in 1973. He is a Computer Engineer and works for a company as an IT Manager. He is an aviation and RC Models enthusiast since his childhood and a flight simmer since 1991. He is a member of OAV since 2008.",
+    duties: ["Organizing the training of OAV pilots.", "Instructing during training nights."],
+  },
+  {
+    name: "Nick Papandreou",
+    roles: ["Pilots' Manager"],
+    callsign: "OAL853",
+    photo: "assets/img/staff/papandreou.jpg",
+    bio: "Nick was born in Athens in 1979, but he lives in Volos for the past 5 years. He holds a degree in accounting and he is an active flight simmer since 1995. He is a member of OAV since 2012.",
+    duties: [
+      "Registration of new members",
+      "Monitoring the activity of current members",
+      "Promotions",
+      "Transfer among the subsidiaries of the group",
+      "Link between the VA and the pilots",
+    ],
+  },
+  {
+    name: "Chris Mavromatis",
+    roles: ["Events Coordinator"],
+    callsign: "OAL275",
+    photo: "assets/img/staff/mavromatis.jpg",
+    bio: "Chris was born in Thessaloniki in 1968. He is a Mechanical Engineer. He has an ultralight 3-axis license, flying an ICP Savannah XL. He also enjoys flying RC airplanes. A flight simmer since 2000 and a member of OAV since 2020.",
+    duties: [
+      "Organizing group flights",
+      "Organizing events",
+      "Public relations with organizations and other VAs",
+    ],
+  },
+  {
+    name: "Christos Christoforou",
+    roles: ["Events Coordinator Assistant", "Olympic Executive Operations Manager"],
+    callsign: "OAL621",
+    photo: null,
+    bio: "Christos was born in Cyprus in 1989 and lives in Lemesos. He is an active flight simmer since 2009. He is a member of OAV since 2010.",
+    duties: [
+      "Organizing group flights and events",
+      "Public relations with organizations and other VAs",
+      "Planning and implementation of the Olympic Executive flight network",
+      "Continuous development of Olympic Executive",
+    ],
+  },
+  {
+    name: "Yiannis Evangelinos",
+    roles: ["Training Dept. Instructor", "Olympic Aero Club Operations Manager"],
+    callsign: "OAL903",
+    photo: "assets/img/staff/evangelinos.jpg",
+    bio: "Yiannis was born in Athens in 1967 and is a jeweler. As a small child he loved aviation. He is a flight simmer since 1997 and a member of the online community since 2001. He joined OAV in 2008.",
+    duties: [
+      "Organizing the training of OAV pilots",
+      "Instructing during training nights",
+      "Planning and implementation of the Olympic Aeroclub flight network",
+      "Continuous development of Olympic Aeroclub",
+    ],
+  },
+  {
+    name: "Kostas Ntinas",
+    roles: ["Olympic Airways Operations Manager"],
+    callsign: "OAL495",
+    photo: "assets/img/staff/ntinas.jpg",
+    bio: "Kostas lives in Polygyros. He joined Olympic Airways Virtual on February 16th 2018 and since then has served Olympic both as a pilot and as a staff member in recent months, leading Airways. Kostas has more than 2,300 hours of flights on VATSIM. He is an agronomist and works for a pesticide company in the research and development department.",
+    duties: [
+      "Planning and implementation of the Olympic Airways flight network",
+      "Continuous development of Olympic Airways",
+    ],
+  },
+  {
+    name: "Nikos Gourdoumisas",
+    roles: ["Olympic Airlines Operations Manager"],
+    callsign: "OAL900",
+    photo: "assets/img/staff/gourdoumisas.jpg",
+    bio: "Nikos was born in Athens in 1967. He is a Computer Engineer and works for a telematic services company in the technology department. He is a flight simmer since 2003 and a member of OAV since 2017.",
+    duties: [
+      "Planning and implementation of the Olympic Airlines flight network",
+      "Continuous development of Olympic Airlines",
+    ],
+  },
+  {
+    name: "Dimitris Karanas",
+    roles: ["Olympic Cargo Operations Manager"],
+    callsign: "OAL855",
+    photo: "assets/img/staff/karanas.jpg",
+    bio: "",
+    duties: [
+      "Planning and implementation of the Olympic Cargo flight network",
+      "Continuous development of Olympic Cargo",
+    ],
+  },
+  {
+    name: "Vasilis Gkartzonikas",
+    roles: ["Olympic Supersonic Operations Manager"],
+    callsign: "OAL893",
+    photo: null,
+    bio: "",
+    duties: [
+      "Planning and implementation of the Olympic Supersonic flight network",
+      "Continuous development of Olympic Supersonic",
+    ],
+  },
+  {
+    name: "Kyprianos Biris",
+    roles: ["Consultant"],
+    callsign: "OAL269",
+    photo: "assets/img/staff/biris.jpg",
+    bio: "Kyprianos is a postgraduate of Airport Planning and Management. He is a holder of a PPL with IFR (JAA/FAA) and co-owner of a Socata TB20. He is a flight simmer since 1981 and a member of SATCO/VATSIM since 1998. He held the positions of Assistant Training Director for HvACC (2000) and VATSIM Europe Director (2001–2011). In 2015 he obtained the P5 pilot rating from VATSIM and he is also a virtual ATCo (C3).",
+    duties: ["Former staff member for years, he is part of the OAV board"],
+  },
+];
 
 const staff = `
 ${pageHero({
   crumb: "The Group / The Management",
   title: "The people behind the group",
-  lead: "A volunteer team that keeps seven airlines, one dispatch office and a very busy forum running.",
+  lead: "From the board and the training team to the operations managers of all seven airlines — the volunteers who keep OAV running.",
 })}
 <section class="section">
   <div class="container">
     <div class="team-grid">
-      ${teamCard("DK", "Cpt. Dimitris Karalis", "Chief Executive Officer", "Sets the direction of the group and keeps seven airlines flying in formation.")}
-      ${teamCard("EM", "Cpt. Elena Marinou", "Chief Operating Officer", "Oversees day-to-day operations and the coordination between subsidiaries.")}
-      ${teamCard("NP", "Cpt. Nikos Petrakis", "Director of Flight Operations", "Routes, schedules and the fleet of every company in the group.")}
-      ${teamCard("MV", "Cpt. Maria Vlachou", "Head of Training", "Runs the training nights and leads the instructor team.")}
-      ${teamCard("KA", "Kostas Alexiou", "Chief Technology Officer", "Builds and maintains the dispatch office, ACARS and the website.")}
-      ${teamCard("SD", "Sofia Dimou", "Community Manager", "Events, forum, Discord — everything that keeps the group together.")}
+      ${staffMembers.map(staffCard).join("\n      ")}
     </div>
-    <p class="sample-note">${ic.info} Preview profiles — the live site will show the real management team and photos.</p>
   </div>
 </section>
 ${ctaBand()}
