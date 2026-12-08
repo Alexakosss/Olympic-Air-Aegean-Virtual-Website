@@ -224,8 +224,16 @@ h1, h2, h3, h4 {
   height: 100%;
 }
 
-.brand { display: flex; align-items: center; flex-shrink: 0; }
-.brand img { height: 42px; width: auto; }
+.brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  background: #fff;
+  padding: 5px 9px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(4, 10, 24, 0.28);
+}
+.brand img { height: 44px; width: auto; }
 
 .site-nav { margin-left: auto; display: flex; align-items: center; gap: 26px; }
 

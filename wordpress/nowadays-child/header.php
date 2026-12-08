@@ -19,7 +19,7 @@
 <header class="site-header" id="siteHeader">
 	<div class="container">
 		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="brand" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?> — <?php esc_attr_e( 'home', 'oav' ); ?>">
-			<img src="<?php echo esc_url( oav_asset( 'img/logo-white.png' ) ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
+			<img src="<?php echo esc_url( oav_asset( 'img/logo-mark.png' ) ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
 		</a>
 
 		<button class="nav-toggle" id="navToggle" aria-label="<?php esc_attr_e( 'Toggle menu', 'oav' ); ?>" aria-expanded="false">
